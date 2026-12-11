@@ -3,145 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Domains | Jerome Landong - CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-
-<header class="site-header">
-    <div class="logo">
-        <a href="index.html">CCCS 101 Portfolio</a>
-    </div>
-
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-
-</header>
-
-
-<main id="main-content" class="container">
-
-    <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
-    </section>
-
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
-
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">CCCS 101 Portfolio</a>
         </div>
-    </section>
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
+    <main id="main-content" class="container">
+        <section class="hero-section">
+            <h1>Computing Domains & Local Needs</h1>
+            <p class="subtitle">How computing supports other fields, balances emerging technology risks, and solves real problems in Bato, Camarines Sur</p>
+        </section>
 
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
+        <section id="applied-fields" class="project-group">
+            <h2>Applied Computing Fields</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Environmental Science & Disaster Response</h3>
+                    <p><strong>What computing does:</strong> Weather stations, satellite imagery, and Geographic Information Systems (GIS) collect rainfall and river-level readings in real time, then run computer models to forecast typhoon tracks and map flood-prone zones before storms make landfall.</p>
+                    <p><strong>Why it matters here:</strong> Camarines Sur and the Bicol River basin sit in a frequent typhoon corridor. Timely digital weather forecasts and flood maps give local disaster offices and families extra hours to prepare and evacuate safely.</p>
+                </article>
 
-    </section>
+                <article class="card">
+                    <h3>Interactive Media & Gaming</h3>
+                    <p><strong>What computing does:</strong> Modern game engines combine 3D graphics rendering, real-time physics calculations, and pathfinding algorithms so virtual worlds respond smoothly to player input. The same simulation engines are also adapted into training simulators for aviation, medicine, and emergency drills.</p>
+                    <p><strong>Why it matters here:</strong> Beyond entertainment, interactive simulations let Filipino students and trainees practice complex skills safely on regular computers without expensive physical equipment, and the growing game development sector creates remote technical careers for local CS graduates.</p>
+                </article>
+            </div>
+        </section>
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
+        <section id="emerging-tech" class="project-group">
+            <h2>Emerging Technology: Machine Learning</h2>
+            <p>Machine learning is a branch of artificial intelligence where computers learn patterns from examples instead of following hand-written rules for every case. A model is trained on a large dataset, checks how close its predictions are to the right answers, and adjusts its internal weights until it gets more accurate. Once trained, it can spot patterns in new data such as medical scans, weather measurements, or student study questions. Because its behavior depends heavily on the quality of its training data, careful testing and human review remain essential.</p>
 
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="ml-table-caption">
+                <table>
+                    <caption id="ml-table-caption">One benefit and one risk of Machine Learning systems</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Aspect</th>
+                            <th scope="col">Real-World Example</th>
+                            <th scope="col">Responsible Practice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Benefit</th>
+                            <td>Medical imaging models can flag early signs of disease in X-rays or scans in seconds, helping doctors review urgent cases faster.</td>
+                            <td>Use model predictions to assist a licensed professional rather than replace human medical judgment.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Risk</th>
+                            <td>Algorithmic bias: if a model is trained on incomplete or skewed data, it can make unfair or inaccurate predictions for underrepresented groups.</td>
+                            <td>Audit training datasets for balance, test outputs across diverse groups, and keep humans accountable for final decisions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-        </div>
+        <section id="local-needs" class="project-group">
+            <h2>Local Technology Need: Lake Bato Water-Quality Monitoring</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>The need</h3>
+                    <p>Fish cage operators in Lake Bato sometimes suffer sudden fish kills when water temperature shifts or dissolved oxygen drops rapidly after heavy rain or hot weather. By the time dead fish appear at the surface, it is already too late to harvest early or aerate the cages.</p>
+                </article>
 
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
+                <article class="card">
+                    <h3>Who is affected</h3>
+                    <p>Small-scale tilapia growers, fisherfolk families around the lakeshore barangays, and local market vendors who rely on steady daily fish harvests for household income.</p>
+                </article>
 
-    </section>
+                <article class="card">
+                    <h3>A computing solution</h3>
+                    <p>Deploy low-cost, solar-powered water sensors on shared buoys across Lake Bato to measure dissolved oxygen, pH, and temperature every hour. When oxygen falls below a safe threshold, a simple backend script sends plain-language SMS advisories to registered barangay officers and fish growers.</p>
+                </article>
 
+                <article class="card">
+                    <h3>A risk to manage</h3>
+                    <p>Technically, cheap sensors drift or corrode in lake water and could trigger false alarms without routine calibration. Ethically, any database storing growers' mobile numbers for SMS alerts must follow the Data Privacy Act of 2012 (RA 10173) by collecting consent and keeping contact lists secure.</p>
+                </article>
+            </div>
+        </section>
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+        <aside class="quick-facts">
+            <h2>Sources</h2>
+            <ul class="source-list">
+                <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">DOST-PAGASA: Weather Forecasting and Flood Advisories</a></li>
+                <li><a href="https://www.bfar.da.gov.ph/" target="_blank" rel="noopener noreferrer">Bureau of Fisheries and Aquatic Resources (BFAR)</a></li>
+                <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission: Data Privacy Act of 2012 (RA 10173)</a></li>
+                <li><a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noopener noreferrer">ACM Code of Ethics and Professional Conduct</a></li>
+                <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 Lesson Handout</li>
+            </ul>
+        </aside>
+    </main>
 
-</main>
-
-<footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
-</footer>
+    <footer class="site-footer">
+        <p>© 2026 Jerome Landong | BSCS 1-A, Camarines Sur Polytechnic Colleges.</p>
+        <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    </footer>
 </body>
 </html>
