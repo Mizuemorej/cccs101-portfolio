@@ -3,145 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Projects | Jerome Landong — CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">CCCS 101 Portfolio</a>
+        </div>
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main id="main-content" class="container">
+        <section class="hero-section">
+            <h1>Curated Course Artifacts</h1>
+            <p class="subtitle">Selected work from CCCS 101 covering computational thinking, computer systems, CLI, networking, and cybersecurity</p>
+        </section>
 
-<header class="site-header">
-    <div class="logo">
-        <a href="index.html">CCCS 101 Portfolio</a>
-    </div>
+        <section id="computational-thinking" class="project-group">
+            <h2>Computational Thinking</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>CSPC Academic Standing & Latin Honors Flowchart</h3>
+                    <p class="artifact-meta">Learning Task 2 | ISO Flowchart | Skills: decomposition, guard clauses, nested selection</p>
+                    <figure>
+                        <img
+                            src="assets/images/academic-standing-flowchart.png"
+                            alt="Flowchart starting with student GWA, failing count, and violation inputs, checking disqualification and honor veto rules first before branching into Summa Cum Laude, Magna Cum Laude, Cum Laude, Academic Distinction, or Regular Graduation"
+                            width="792"
+                            height="760"
+                        >
+                        <figcaption>Decision-heavy flowchart created for Learning Task 2, Problem Set 2, verified with a 3-scenario trace table.</figcaption>
+                    </figure>
+                    <p><strong>What I did:</strong> I decomposed CSPC's graduation and Latin Honors rules into an ISO flowchart that checks disqualification and disciplinary violations before evaluating nested GWA thresholds.</p>
+                    <p><strong>What I learned:</strong> Placing early-rejection guard clauses at the top prevents conflicting branches and makes complex policy rules much easier to trace and debug.</p>
+                </article>
 
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
+                <article class="card">
+                    <h3>Bicol River Telemetered Flood Alert Algorithm</h3>
+                    <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: iteration, accumulators, threshold escalation</p>
+                    <pre><code>ALGORITHM BicolRiverMonitor
+BEGIN
+    SET peak_level <- 0.0
+    SET sum_level <- 0.0
+    SET critical_hours <- 0
+    SET prev_H <- 0.0
+    SET t <- 1
 
-</header>
+    WHILE t <= 12 DO
+        INPUT H
+        SET rise_rate <- H - prev_H
 
+        IF H >= 7.0 THEN
+            DISPLAY "CRITICAL EVACUATION: Trigger siren & SMS"
+            SET critical_hours <- critical_hours + 1
+        ELSE IF H >= 5.0 THEN
+            DISPLAY "PRE-EVACUATION: Trigger pulsed siren"
+        ELSE IF H >= 3.0 THEN
+            DISPLAY "ALERT: Rise rate =", rise_rate
+        ELSE
+            DISPLAY "NORMAL"
+        ENDIF
 
-<main id="main-content" class="container">
+        IF H > peak_level THEN
+            SET peak_level <- H
+        ENDIF
+        SET sum_level <- sum_level + H
+        SET prev_H <- H
+        SET t <- t + 1
+    ENDWHILE
 
-    <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
-    </section>
-
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
-
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+    SET avg_level <- sum_level / 12.0
+    DISPLAY peak_level, avg_level, critical_hours
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
+                    <p><strong>What I did:</strong> I wrote a 12-hour pre-test loop algorithm in pseudocode that reads hourly water telemetry, computes the hourly rise rate, triggers warning levels, and tracks peak, average, and critical hours.</p>
+                    <p><strong>What I learned:</strong> Updating state variables like <code>prev_H</code> and <code>peak_level</code> in the exact right order inside a loop is critical—if you overwrite <code>prev_H</code> too early, the rise rate becomes zero.</p>
+                </article>
+            </div>
+        </section>
 
-        </div>
-    </section>
+        <section id="systems-cli" class="project-group">
+            <h2>Computer Systems & CLI</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Generational Hardware Breakdown & VLSI Analysis</h3>
+                    <p class="artifact-meta">Learning Task 1 | Hardware Matrix | Skills: computer organization, historical synthesis</p>
+                    <figure>
+                        <ul>
+                            <li><strong>1st Gen (1940s–1950s):</strong> Vacuum tubes, magnetic drums & punch cards (ENIAC, UNIVAC I)</li>
+                            <li><strong>2nd Gen (1950s–1960s):</strong> Transistors, magnetic core memory & tape (IBM 7090, IBM 1401)</li>
+                            <li><strong>3rd Gen (1960s–1970s):</strong> Integrated circuits, magnetic disks & monitors (IBM System/360, PDP-8)</li>
+                            <li><strong>4th Gen (1970s–Present):</strong> Microprocessors & VLSI/ULSI, semiconductor RAM & SSDs (Apple II, IBM PC)</li>
+                            <li><strong>5th Gen (Present & Beyond):</strong> AI, parallel & quantum units, cloud & neural clusters</li>
+                        </ul>
+                        <figcaption>Summary of the five hardware generations compiled in Learning Task 1, Part 1.</figcaption>
+                    </figure>
+                    <p><strong>What I did:</strong> I mapped each computer generation's switching technology, storage/I/O media, and landmark systems, then analyzed how VLSI and ULSI miniaturization changed software design.</p>
+                    <p><strong>What I learned:</strong> Packing millions of transistors onto one chip did not just shrink hardware—it freed programmers from tight assembly constraints so high-level languages and graphical interfaces could exist.</p>
+                </article>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
+                <article class="card">
+                    <h3>Command-Line File Management Session</h3>
+                    <p class="artifact-meta">Weeks 5–6 CLI Practice | Terminal Session | Skills: path navigation, mkdir, cp, mv, ls</p>
+                    <figure>
+                        <img
+                            src="assets/images/cli-directory-session.png"
+                            alt="Git Bash terminal showing mkdir creating docs and src folders, pwd printing the current path, touch creating notes.txt, cp duplicating it, mv relocating the copy to src/readme-copy.txt, and ls -la verifying both folders"
+                            width="931"
+                            height="552"
+                        >
+                        <figcaption>Live Git Bash file-management drill verifying directory creation, copying, moving, and permissions output.</figcaption>
+                    </figure>
+                    <p><strong>What I did:</strong> I practiced core Unix shell commands (<code>pwd</code>, <code>mkdir -p</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, and <code>ls -la</code>) in Git Bash to build and organize nested folders without using a graphical file manager.</p>
+                    <p><strong>What I learned:</strong> Running relative paths in the CLI is faster and more repeatable than clicking through folders, which directly helped me set up and manage my portfolio's Git repository.</p>
+                </article>
+            </div>
+        </section>
 
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
+        <section id="networking-security" class="project-group">
+            <h2>Networks & Security</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Live DNS Resolution & SHA-256 Avalanche Test</h3>
+                    <p class="artifact-meta">Weeks 7–8 Lab Drill | Terminal Diagnostics | Skills: DNS lookup, cryptographic hashing, integrity</p>
+                    <figure>
+                        <img
+                            src="assets/images/dns-sha256-terminal.png"
+                            alt="Git Bash terminal running nslookup on cspc.edu.ph to resolve its IP address, followed by sha256sum hashing CCCS101 and CCCS102 to produce two completely unrelated 64-character hexadecimal digests"
+                            width="984"
+                            height="451"
+                        >
+                        <figcaption>Terminal test showing domain-to-IP resolution alongside the SHA-256 avalanche effect from a 1-character input change.</figcaption>
+                    </figure>
+                    <p><strong>What I did:</strong> I queried the live DNS record for <code>cspc.edu.ph</code> using <code>nslookup</code> and compared the SHA-256 hashes of two nearly identical strings (<code>CCCS101</code> vs. <code>CCCS102</code>) using <code>sha256sum</code>.</p>
+                    <p><strong>What I learned:</strong> Changing even a single character completely alters a SHA-256 digest, which is why cryptographic hashing reliably detects tampered files and secures password verification.</p>
+                </article>
 
-    </section>
+                <article class="card">
+                    <h3>Home Wi-Fi CIA Triad Security Checklist</h3>
+                    <p class="artifact-meta">Week 8 Cybersecurity | Security Audit | Skills: CIA triad, WPA2/WPA3, MFA, 3-2-1 backups</p>
+                    <figure>
+                        <ul>
+                            <li><strong>Confidentiality:</strong> Enable WPA2/WPA3 encryption, change the default router admin password, and use unique passwords with MFA on personal accounts.</li>
+                            <li><strong>Integrity:</strong> Keep router firmware and operating systems updated and verify downloads or links before entering credentials to block phishing and tampering.</li>
+                            <li><strong>Availability:</strong> Follow the 3-2-1 backup rule (3 copies, 2 media types, 1 off-site copy like GitHub) so hardware failure or ransomware does not wipe out coursework.</li>
+                        </ul>
+                        <figcaption>Defense-in-depth checklist mapping everyday home network habits to the CIA security triad.</figcaption>
+                    </figure>
+                    <p><strong>What I did:</strong> I applied the Confidentiality, Integrity, and Availability (CIA) triad from Week 8 to audit the basic security controls needed on a typical home Wi-Fi setup and student laptop.</p>
+                    <p><strong>What I learned:</strong> Good cybersecurity is layered—a strong Wi-Fi password protects confidentiality, but without off-site backups like GitHub, a single laptop crash still breaks availability.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-
-        </div>
-
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
-    </section>
-
-
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-
-</main>
-
-<footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
-</footer>
+    <footer class="site-footer">
+        <p>© 2026 Jerome Landong | BSCS 1-A, Camarines Sur Polytechnic Colleges.</p>
+        <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    </footer>
 </body>
 </html>
