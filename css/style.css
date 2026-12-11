@@ -378,3 +378,163 @@ thead th {
         transform: none;
     }
 }
+/* ==========================================================================
+   20. Custom Styles: About Page Profile & Contact Page Form (Requirement E8)
+   ========================================================================== */
+
+/* About Page: Flexbox profile placing photo beside text on desktop */
+.profile-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.profile-photo {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 2px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.profile-bio {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-bio p {
+    margin-bottom: 1.25rem;
+    color: var(--color-text);
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.25rem;
+}
+
+.profile-details dt {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.profile-details dd {
+    color: var(--color-muted);
+}
+
+.skills-list {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem 1.5rem 2.5rem;
+}
+
+.skills-list li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+}
+
+/* Contact Page: Two-column Flexbox layout + accessible form fields */
+.contact-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.contact-form-box {
+    flex: 2;
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.contact-form-box h2 {
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+}
+
+.contact-sidebar {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-subtle);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+.btn-submit {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: none;
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Phone layout: stack About and Contact layouts into a single column */
+@media (max-width: 768px) {
+    .profile-layout,
+    .contact-layout {
+        flex-direction: column;
+    }
+
+    .profile-photo {
+        width: 180px;
+        align-self: center;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .profile-details dd {
+        margin-bottom: 0.75rem;
+    }
+
+    .contact-form-box,
+    .contact-sidebar {
+        width: 100%;
+    }
+}
