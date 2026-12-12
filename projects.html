@@ -55,36 +55,36 @@
                     <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: iteration, accumulators, threshold escalation</p>
                   <pre><code>ALGORITHM BicolRiverMonitor
 BEGIN
-    SET peak_level <- 0.0
-    SET sum_level <- 0.0
-    SET critical_hours <- 0
-    SET prev_H <- 0.0
-    SET t <- 1
+    SET peak_level &lt;- 0.0
+    SET sum_level &lt;- 0.0
+    SET critical_hours &lt;- 0
+    SET prev_H &lt;- 0.0
+    SET t &lt;- 1
 
-    WHILE t <= 12 DO
+    WHILE t &lt;= 12 DO
         INPUT H
-        SET rise_rate <- H - prev_H
+        SET rise_rate &lt;- H - prev_H
 
-        IF H >= 7.0 THEN
+        IF H &gt;= 7.0 THEN
             DISPLAY "CRITICAL EVACUATION: Trigger siren & SMS"
-            SET critical_hours <- critical_hours + 1
-        ELSE IF H >= 5.0 THEN
+            SET critical_hours &lt;- critical_hours + 1
+        ELSE IF H &gt;= 5.0 THEN
             DISPLAY "PRE-EVACUATION: Trigger pulsed siren"
-        ELSE IF H >= 3.0 THEN
+        ELSE IF H &gt;= 3.0 THEN
             DISPLAY "ALERT: Rise rate =", rise_rate
         ELSE
             DISPLAY "NORMAL"
         ENDIF
 
-        IF H > peak_level THEN
-            SET peak_level <- H
+        IF H &gt; peak_level THEN
+            SET peak_level &lt;- H
         ENDIF
-        SET sum_level <- sum_level + H
-        SET prev_H <- H
-        SET t <- t + 1
+        SET sum_level &lt;- sum_level + H
+        SET prev_H &lt;- H
+        SET t &lt;- t + 1
     ENDWHILE
 
-    SET avg_level <- sum_level / 12.0
+    SET avg_level &lt;- sum_level / 12.0
     DISPLAY peak_level, avg_level, critical_hours
 END</code></pre>
                     <p><strong>What I did:</strong> I wrote a 12-hour pre-test loop algorithm in pseudocode that reads hourly water telemetry, computes the hourly rise rate, triggers warning levels, and tracks peak, average, and critical hours.</p>
