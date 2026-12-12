@@ -87,7 +87,7 @@ BEGIN
     SET avg_level &lt;- sum_level / 12.0
     DISPLAY peak_level, avg_level, critical_hours
 END</code></pre>
-                    <p><strong>What I did:</strong> I wrote a 12-hour pre-test loop algorithm in pseudocode that reads hourly water telemetry, computes the hourly rise rate, triggers warning levels, and tracks peak, average, and critical hours.</p>
+                    <p><strong>What I did:</strong> I wrote a 12-hour pre-test loop algorithm in pseudocode that reads hourly water level readings (<code>H</code>, in meters), computes the hourly rise rate, triggers warning levels, and tracks peak, average, and critical hours.</p>
                     <p><strong>What I learned:</strong> Updating state variables like <code>prev_H</code> and <code>peak_level</code> in the exact right order inside a loop is critical—if you overwrite <code>prev_H</code> too early, the rise rate becomes zero.</p>
                 </article>
             </div>
