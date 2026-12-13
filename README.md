@@ -4,7 +4,7 @@
 **Section:** BSCS 1A
 **GitHub repository:** https://github.com/Mizuemorej/cccs101-portfolio
 **Live site:** https://mizuemorej.github.io/cccs101-portfolio/
-
+**Demo Video Link** https://youtu.be/VWWVTGV7qhY
 ## Pages
 - index.html: Home page with featured learning areas
 - about.html: Profile, program details, skills, and goals
